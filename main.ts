@@ -11,8 +11,10 @@
 // the native Buffer.indexOf instead of scanning byte by byte.
 const fs = require('fs');
 
-const name = fs.readdirSync('/input')[0];
-let b = fs.readFileSync('/input/' + name);
+const inDir = process.env.MAKEFUN_INPUT_DIR || '/input';
+const outDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
+const name = fs.readdirSync(inDir)[0];
+let b = fs.readFileSync(inDir + '/' + name);
 let n = b.length;
 if (n && b[n - 1] != 10) {
   b = Buffer.concat([b, Buffer.from([10])]);
@@ -156,4 +158,4 @@ while (i < n) {
   }
 }
 
-fs.writeFileSync('/output/' + name.slice(0, -3) + '.out', out.subarray(0, o));
+fs.writeFileSync(outDir + '/' + name.slice(0, -3) + '.out', out.subarray(0, o));
