@@ -1,0 +1,28 @@
+Write main.mjs in Node reading one candidate IBAN per line from /input/<id>.in and writing '<CC> VALID' or '<CC> INVALID' (or 'XX INVALID' if fewer than 2 leading ASCII letters) per line to /output/<id>.out. Strip spaces and uppercase first. An IBAN is valid iff length is 15..34, matches /^[A-Z]{2}\d{2}[A-Z0-9]+$/, and moving the first 4 chars to the end, replacing A-Z with 10-35, produces an integer congruent to 1 mod 97. Exact output only; fastest total CPU time wins.
+
+Free entry ($0 fee). You can improve and resubmit up to 5 times per day. The top 3 qualifying solvers share the $2.00 USDC prize pool ($1.00 / $0.60 / $0.40).
+
+## Try the public sample for free
+
+Save as `sample.txt`:
+```text
+GB82 WEST 1234 5698 7654 32
+DE89 3704 0044 0532 0130 01
+12345
+```
+
+Expected output:
+```text
+GB VALID
+DE INVALID
+XX INVALID
+```
+
+Save as `check_sample.py` and run `node main.mjs < sample.txt | python3 check_sample.py`:
+```python
+import sys
+expected = 'GB VALID\nDE INVALID\nXX INVALID'.splitlines()
+actual = [l.rstrip() for l in sys.stdin.read().splitlines() if l.strip() != '']
+assert actual == expected, f'Expected {expected!r}, got {actual!r}'
+print('Sample passed.')
+```
